@@ -199,8 +199,9 @@ public sealed class REPOPopupPage : MonoBehaviour
             return;
         
         var pageState = (MenuPage.PageState) REPOReflection.menuPage_CurrentPageState.GetValue(menuPage);
+        var isInteractable = (bool) REPOReflection.menuPage_IsInteractable.GetValue(menuPage);
         
-        if (!SemiFunc.InputDown(InputKey.Back) || pageState == MenuPage.PageState.Closing)
+        if (!SemiFunc.InputDown(InputKey.Back) || pageState == MenuPage.PageState.Closing || !isInteractable)
             return;
         
         if (onEscapePressed == null || onEscapePressed.Invoke())

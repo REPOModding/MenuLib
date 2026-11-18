@@ -422,6 +422,13 @@ public static class MenuAPI
                 break;
         }
         
+        var interactionPriority = (int) REPOReflection.menuManager_HighestOpenPriority.Invoke(MenuManager.instance, null);
+        
+        if (!pageOnTop)
+            interactionPriority++;
+        
+        REPOReflection.menuPage_InteractionPriority.SetValue(menuPage, interactionPriority);
+        
         menuPage.transform.SetAsLastSibling();
 
         menuPage.enabled = true;
