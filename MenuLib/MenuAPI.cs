@@ -115,6 +115,22 @@ public static class MenuAPI
         
         return repoInputField;
     }
+
+    public static REPOKeybind CreateREPOKeybind(string labelText, Action<KeyCode> onKeyChanged, Transform parent, Vector2 localPosition = default, KeyCode defaultValue = KeyCode.None)
+    {
+        var newRectTransform = Object.Instantiate(REPOTemplates.keybindTemplate, parent);
+        newRectTransform.name = $"Keybind - {labelText}";
+
+        newRectTransform.localPosition = localPosition;
+
+        var repoKeybind = newRectTransform.gameObject.AddComponent<REPOKeybind>();
+
+        repoKeybind.labelTMP.text = labelText;
+        repoKeybind.onKeyChanged = onKeyChanged;
+        repoKeybind.SetKey(defaultValue, false);
+
+        return repoKeybind;
+    }
     
     public static REPOSlider CreateREPOSlider(string text, string description, Action<float> onValueChanged, Transform parent, Vector2 localPosition = default, float min = 0f, float max = 1f, int precision = 2, float defaultValue = 0f, string prefix = "", string postfix = "", REPOSlider.BarBehavior barBehavior = REPOSlider.BarBehavior.UpdateWithValue)
     {

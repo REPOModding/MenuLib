@@ -8,6 +8,7 @@ internal static class REPOTemplates
     internal static readonly RectTransform pageDimmerTemplate,
         simplePageTemplate,
         buttonTemplate,
+        keybindTemplate,
         popupPageTemplate,
         toggleTemplate,
         sliderTemplate,
@@ -56,7 +57,9 @@ internal static class REPOTemplates
                 }
                 case MenuPageIndex.SettingsControls:
                 {
-                    labelTemplate = (RectTransform) menuPageTransform.Find("Scroll Box/Mask/Scroller").Find("Header Movement");
+                    var scroller = menuPageTransform.Find("Scroll Box/Mask/Scroller");
+                    labelTemplate = (RectTransform) scroller.Find("Header Movement");
+                    keybindTemplate = (RectTransform) scroller.Find("Big Button move forward");
                     break;
                 }
                 case MenuPageIndex.SettingsLanguage:
