@@ -6,6 +6,7 @@ namespace MenuLib;
 public static class REPOReflection
 {
     public static readonly FieldInfo menuManager_CurrentMenuPage = AccessTools.Field(typeof(MenuManager), "currentMenuPage");
+    public static readonly FieldInfo menuManager_CurrentMenuIDTransform = AccessTools.Field(typeof(MenuManager), "currentMenuIDTransform");
     public static readonly FieldInfo menuManager_AddedPagesOnTop = AccessTools.Field(typeof(MenuManager), "addedPagesOnTop");
     public static readonly FieldInfo menuPage_AddedPageOnTop = AccessTools.Field(typeof(MenuPage), "addedPageOnTop");
     public static readonly FieldInfo menuPage_PageUnderThisPage = AccessTools.Field(typeof(MenuPage), "pageUnderThisPage");

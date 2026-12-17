@@ -130,6 +130,14 @@ internal sealed class Entry : BaseUnityPlugin
         });
     }
 
+    private static void MenuScrollBox_ScrollToChildHook(Action<MenuScrollBox, RectTransform, float, bool> orig, MenuScrollBox self, RectTransform child, float topPadding, bool alignTop)
+    {
+        if (REPOReflection.menuScrollBox_ParentPage.GetValue(self) is MenuPage menuPage && MenuAPI.customMenuPages.TryGetValue(menuPage, out var repoPopupPage))
+            repoPopupPage.scrollView.ScrollToElement(child);
+        else
+            orig.Invoke(self, child, topPadding, alignTop);
+    }
+
     private static void MenuScrollBox_UpdateILHook(ILContext il)
     {
         var cursor = new ILCursor(il);
@@ -319,6 +327,9 @@ internal sealed class Entry : BaseUnityPlugin
         logger.LogDebug("Hooking `MenuPage.StateClosing`");
         new ILHook(AccessTools.Method(typeof(MenuPage), "StateClosing"), MenuPage_StateClosingILHook);
             
+        logger.LogDebug("Hooking `MenuScrollBox.ScrollToChild`");
+        new Hook(AccessTools.Method(typeof(MenuScrollBox), "ScrollToChild"), MenuScrollBox_ScrollToChildHook);
+        
         /*logger.LogDebug("Hooking `MenuScrollBox.Update`");
         new ILHook(AccessTools.Method(typeof(MenuScrollBox), "Update"), MenuScrollBox_UpdateILHook);*/
         

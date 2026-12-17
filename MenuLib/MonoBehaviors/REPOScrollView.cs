@@ -86,12 +86,38 @@ public sealed class REPOScrollView : MonoBehaviour
         
         REPOReflection.menuScrollBox_ScrollHandleTargetPosition.SetValue(popupPage.menuScrollBox, newHandlePosition);
     }
-    
+
+    public void ScrollToElement(RectTransform element)
+    {
+        var scrollViewElement = element.GetComponentInParent<REPOScrollViewElement>();
+
+        if (!scrollViewElement)
+            return;
+
+        var menuScrollBox = popupPage.menuScrollBox;
+        var startPosition = (float)REPOReflection.menuScrollBox_ScrollerStartPosition.GetValue(menuScrollBox);
+        var endPosition = (float)REPOReflection.menuScrollBox_ScrollerEndPosition.GetValue(menuScrollBox);
+
+        var handleExtent = menuScrollBox.scrollHandle.sizeDelta.y / 2f;
+        var handleEnd = menuScrollBox.scrollBarBackground.rect.height - handleExtent;
+
+        var scrollerPosition = Mathf.Lerp(startPosition, endPosition, Mathf.InverseLerp(handleExtent, handleEnd, (float)REPOReflection.menuScrollBox_ScrollHandleTargetPosition.GetValue(menuScrollBox)));
+
+        var maskRect = popupPage.maskRectTransform.rect;
+        var elementRect = scrollViewElement.rectTransform.rect;
+        var elementPosition = scrollViewElement.rectTransform.localPosition.y;
+
+        scrollerPosition = Mathf.Clamp(scrollerPosition, maskRect.yMin + spacing - elementPosition - elementRect.yMin, maskRect.yMax - spacing - elementPosition - elementRect.yMax);
+
+        REPOReflection.menuScrollBox_ScrollHandleTargetPosition.SetValue(menuScrollBox, Mathf.Lerp(handleExtent, handleEnd, Mathf.InverseLerp(startPosition, endPosition, scrollerPosition)));
+    }
+
     private void OnTransformChildrenChanged() => UpdateElements();
 
     private void Update()
     {
         var maskRectTransform = popupPage.maskRectTransform;
+        var selectedTransform = (RectTransform) REPOReflection.menuManager_CurrentMenuIDTransform.GetValue(MenuManager.instance);
 
         foreach (var scrollViewElement in scrollViewElements)
         {
@@ -105,7 +131,7 @@ public sealed class REPOScrollView : MonoBehaviour
             
             switch (isInRange)
             {
-                case false when elementGameObject.activeSelf:
+                case false when elementGameObject.activeSelf && !(selectedTransform && selectedTransform.IsChildOf(scrollViewElement.transform)):
                     elementGameObject.SetActive(false);
                     break;
                 case true when !elementGameObject.activeSelf:

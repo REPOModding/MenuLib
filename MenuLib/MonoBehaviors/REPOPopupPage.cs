@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using MenuLib.Structs;
 using TMPro;
 using UnityEngine;
@@ -88,6 +89,15 @@ public sealed class REPOPopupPage : MonoBehaviour
         pageWasActivatedOnce = true;
         
         scrollView.UpdateElements();
+        StartCoroutine(WireNavigationWhenSettled());
+    }
+
+    private IEnumerator WireNavigationWhenSettled()
+    {
+        yield return new WaitUntil(() => (MenuPage.PageState) REPOReflection.menuPage_CurrentPageState.GetValue(menuPage) == MenuPage.PageState.Active);
+
+        menuPage.WireVerticalNavigation();
+        menuPage.FocusFirstSelectableForGamepad();
     }
 
     public void ClosePage(bool closePagesAddedOnTop) => MenuAPI.CloseMenuPage(menuPage, closePagesAddedOnTop);
