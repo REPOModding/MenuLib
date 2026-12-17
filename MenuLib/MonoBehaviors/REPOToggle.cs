@@ -29,6 +29,22 @@ public sealed class REPOToggle : REPOElement
         state = newState;
     }
 
+    public void SetKeybindStyle(string leftText, string rightText)
+    {
+        leftButtonTMP.text = leftText;
+        rightButtonTMP.text = rightText;
+
+        transform.Find("SliderBG").gameObject.SetActive(false);
+        labelTMP.gameObject.SetActive(false);
+
+        var horizontalShift = Vector3.left * 3f;
+
+        foreach (Transform child in transform)
+            child.localPosition += horizontalShift;
+
+        SetState(state, false);
+    }
+
     private void Awake()
     {
         LocalizationChangedEvent[] localizationChangedEvents = GetComponentsInChildren<LocalizationChangedEvent>(true);
