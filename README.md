@@ -1,12 +1,18 @@
-# Menu Lib
-A library for creating UI!
+# MenuLib
+A library for creating UI! Now [Community Maintained](https://github.com/REPOModding/MenuLib). 
 
 As REPOConfig gets updated, so will this library.
 
-## For Developers - VERSION 2.x.x
-You can reference the [REPOConfig GitHub](https://github.com/IsThatTheRealNick/REPOConfig).  
-Official documentation will come later (sorry), but here's a super quick code snippet:
+## Credits
 
+- [Nickklmao](https://github.com/IsThatTheRealNick) for the Original work on Library.
+
+## For Developers - VERSION 2.x.x
+You can reference the [REPOConfig GitHub](https://github.com/REPOModding/REPOConfig).  
+
+**WARNING**: The information below is slightly outdated atm! Official documentation will come later (sorry). 
+
+Quick code snippet:
 ```cs
 MenuAPI.AddElementToMainMenu(parent =>
 {
@@ -92,4 +98,3 @@ MenuAPI.AddElementToMainMenu(parent =>
 	scrollViewElement.visibility = false;
 });
 ```
- 
